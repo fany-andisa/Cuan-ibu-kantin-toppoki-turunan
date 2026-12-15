@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kantin Matematika: Rahasia Stok Toppoki & Turunan</title>
+    <style>
+        :root {
+            --bg: #FFF8F0;
+            --text: #2D2424;
+            --primary: #E63946;
+            --secondary: #1D3557;
+            --accent: #FFD166;
+            --teal: #2A9D8F;
+            --card-bg: #FFFFFF;
+            --green-light: #D8F3DC;
+            --red-light: #FFE5E5;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding-bottom: 60px;
+        }
+        h1, h2, h3, .comic-font {
+            font-family: "Trebuchet MS", "Comic Sans MS", system-ui, sans-serif;
+        }
+        header {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            border-bottom: 4px solid var(--text);
+            padding: 36px 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .badge {
+            display: inline-block;
+            background-color: var(--accent);
+            color: var(--text);
+            font-weight: bold;
+            padding: 5px 16px;
+            border-radius: 999px;
+            border: 2px solid var(--text);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        header p {
+            font-size: 1.05rem;
+            max-width: 680px;
+            margin: 0 auto;
+            color: #FFF0F0;
+        }
+        main {
+            margin-top: 36px;
+            display: flex;
+            flex-direction: column;
+            gap: 36px;
+        }
+        .comic-box {
+            background-color: var(--card-bg);
+            border: 3px solid var(--text);
+            border-radius: 16px;
+            box-shadow: 6px 6px 0px var(--text);
+            padding: 28px;
+        }
+        .section-title {
+            font-size: 1.55rem;
+            margin-bottom: 12px;
+        }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1.6fr 1fr;
+            gap: 24px;
+            align-items: center;
+        }
+        @media (max-width: 768px) {
+            .intro-grid, .sim-grid, .steps-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+        .callout {
+            background-color: #FFF3CD;
+            border-left: 5px solid #FFB703;
+            padding: 14px 16px;
+            border-radius: 0 10px 10px 0;
+            margin-top: 12px;
+            font-size: 0.95rem;
+        }
+        .formula-card {
+            background-color: #F1FAEE;
+            border: 2px solid var(--text);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+        }
+        .formula-pill {
+            background-color: #FFFFFF;
+            border: 1.5px solid #CBD5E1;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--secondary);
+            margin-top: 10px;
+        }
+        .sim-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 28px;
+            margin-top: 20px;
+            align-items: start;
+        }
+        .control-panel {
+            background-color: #F8F9FA;
+            border: 2px solid var(--text);
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        .slider-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        .stock-badge {
+            background-color: var(--primary);
+            color: #FFFFFF;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            border: 2px solid var(--text);
+        }
+        input[type=range] {
+            width: 100%;
+            accent-color: var(--primary);
+            cursor: pointer;
+            height: 8px;
+        }
+        .slider-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            color: #64748B;
+            margin-top: 4px;
+        }
+        .metric-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .metric-item {
+            background-color: #FFFFFF;
+            border: 2px solid var(--text);
+            border-radius: 8px;
+            padding: 10px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.95rem;
+        }
+        .metric-profit {
+            padding: 14px;
+            border-radius: 8px;
+            border: 2px solid var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            background-color: var(--green-light);
+        }
+        .derivative-card {
+            background-color: var(--secondary);
+            color: #FFFFFF;
+            border-radius: 12px;
+            padding: 16px;
+        }
+        .derivative-label {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: #BFDBFE;
+        }
+        .derivative-val {
+            font-family: "Courier New", Courier, monospace;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--accent);
+            margin: 6px 0;
+        }
+        .derivative-desc {
+            font-size: 0.88rem;
+            color: #E2E8F0;
+        }
+        .chart-container {
+            background-color: #FFFFFF;
+            border: 2px solid var(--text);
+            border-radius: 12px;
+            padding: 16px;
+        }
+        canvas {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 16px;
+        }
+        .step-card {
+            background-color: #F4F1DE;
+            border: 2px solid var(--text);
+            border-radius: 12px;
+            padding: 18px;
+        }
+        .step-num {
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .step-card h3 {
+            font-size: 1.05rem;
+            margin: 4px 0 8px 0;
+        }
+        .step-code {
+            display: block;
+            background-color: #FFFFFF;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-family: "Courier New", Courier, monospace;
+            font-weight: bold;
+            font-size: 0.85rem;
+            margin-top: 10px;
+            border: 1px solid #CBD5E1;
+        }
+        .quiz-box {
+            background-color: var(--accent);
+        }
+        .quiz-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 14px;
+        }
+        .quiz-input {
+            padding: 10px 14px;
+            border: 2px solid var(--text);
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            width: 220px;
+        }
+        .quiz-btn {
+            background-color: var(--secondary);
+            color: #FFFFFF;
+            border: 2px solid var(--text);
+            border-radius: 8px;
+            padding: 10px 22px;
+            font-weight: bold;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+        .quiz-btn:hover {
+            background-color: #2B4C7E;
+        }
+        .quiz-feedback {
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.92rem;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <span class="badge">Edukasi Kalkulus &amp; Ekonomi Kantin</span>
+            <h1>Tragedi Toppoki Kantin: Kenapa Stok Nggak Dibawa Banyak?</h1>
+            <p>Bantu Ibu Kantin membuktikan bahwa membawa stok lebih banyak justru bisa bikin rugi menggunakan konsep <strong>Turunan Pertama f'(x) = 0</strong>!</p>
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- Bagian 1: Cerita Pengantar -->
+        <section class="comic-box">
+            <div class="intro-grid">
+                <div>
+                    <h2 class="section-title" style="color: var(--primary);">1. Masalah di Kantin Sekolah</h2>
+                    <p>Setiap jam istirahat, stok <strong>Toppoki</strong> selalu ludes dalam 5 menit. Siswa sering protes: <em>"Bu, kenapa nggak bawa 80 porsi sekalian biar semua kebagian?"</em></p>
+                    <p style="margin-top: 8px;">Ibu Kantin tersenyum dan menjelaskan hitungan dagangnya:</p>
+                    <div class="callout">
+                        <strong>Logika Ibu Kantin:</strong><br>
+                        &bull; Harga jual 1 porsi toppoki = <strong>Rp 10.000</strong><br>
+                        &bull; Biaya bahan, gas, tenaga ekstra, dan risiko sisa basi mengikuti fungsi: <strong>B(x) = 100x&sup2; + 2.000x + 40.000</strong> (dalam rupiah).
+                    </div>
+                </div>
+                <div class="formula-card">
+                    <div style="font-size: 2.6rem; margin-bottom: 6px;">&#127836; &#128201;</div>
+                    <h3>Rumus Keuntungan U(x)</h3>
+                    <p style="font-size: 0.85rem; color: #475569;">Pendapatan dikurangi Total Biaya</p>
+                    <div class="formula-pill">
+                        U(x) = 10.000x - (100x&sup2; + 2.000x + 40.000)<br><br>
+                        <span style="color: var(--primary);">U(x) = -100x&sup2; + 8.000x - 40.000</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 2: Simulasi Interaktif -->
+        <section class="comic-box">
+            <h2 class="section-title" style="color: var(--secondary);">2. Lab Simulasi Stok Ibu Kantin</h2>
+            <p style="color: #475569;">Geser slider jumlah porsi toppoki di bawah ini untuk melihat perubahan keuntungan dan kemiringan garis singgung (turunan) secara langsung!</p>
+
+            <div class="sim-grid">
+                <!-- Kontrol & Metrik -->
+                <div class="control-panel">
+                    <div>
+                        <div class="slider-header">
+                            <label for="stockSlider" style="font-weight: bold; font-size: 1.05rem;">Jumlah Stok (x):</label>
+                            <span id="stockValue" class="stock-badge comic-font">20 porsi</span>
+                        </div>
+                        <input type="range" id="stockSlider" min="0" max="85" value="20">
+                        <div class="slider-labels">
+                            <span>0 porsi</span>
+                            <span>40 porsi (Optimal)</span>
+                            <span>85 porsi</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-list">
+                        <div class="metric-item">
+                            <span>Total Pendapatan:</span>
+                            <strong id="revenueText" style="color: #15803D;">Rp 200.000</strong>
+                        </div>
+                        <div class="metric-item">
+                            <span>Total Biaya &amp; Risiko Sisa:</span>
+                            <strong id="costText" style="color: #DC2626;">Rp 120.000</strong>
+                        </div>
+                        <div id="profitBox" class="metric-profit">
+                            <span>Keuntungan Bersih U(x):</span>
+                            <span id="profitText" class="comic-font" style="font-size: 1.25rem; color: #14532D;">Rp 80.000</span>
+                        </div>
+                    </div>
+
+                    <div class="derivative-card">
+                        <div class="derivative-label">Nilai Turunan U'(x) = -200x + 8.000</div>
+                        <div id="derivativeValue" class="derivative-val">U'(20) = +4.000</div>
+                        <p id="statusComment" class="derivative-desc">Gradien positif (+): Keuntungan masih bisa naik jika stok ditambah!</p>
+                    </div>
+                </div>
+
+                <!-- Grafik Canvas Interaktif Mandiri -->
+                <div class="chart-container">
+                    <canvas id="profitCanvas" width="560" height="360"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 3: Penjelasan Matematis -->
+        <section class="comic-box">
+            <h2 class="section-title" style="color: var(--teal);">3. Cara Menemukan Titik Puncak dengan Turunan</h2>
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num comic-font">Langkah 1</span>
+                    <h3>Susun Fungsi Keuntungan</h3>
+                    <p style="font-size: 0.9rem;">Keuntungan merupakan selisih antara pemasukan dan biaya produksi:</p>
+                    <code class="step-code">U(x) = -100x&sup2; + 8.000x - 40.000</code>
+                </div>
+                <div class="step-card">
+                    <span class="step-num comic-font">Langkah 2</span>
+                    <h3>Cari Turunan Pertama</h3>
+                    <p style="font-size: 0.9rem;">Turunkan fungsi U(x) terhadap jumlah porsi (x) untuk mengetahui laju perubahan untung:</p>
+                    <code class="step-code">U'(x) = -200x + 8.000</code>
+                </div>
+                <div class="step-card">
+                    <span class="step-num comic-font">Langkah 3</span>
+                    <h3>Syarat Puncak: U'(x) = 0</h3>
+                    <p style="font-size: 0.9rem;">Di titik tertinggi kurva, laju kenaikan berhenti sehingga kemiringannya nol:</p>
+                    <code class="step-code">-200x + 8.000 = 0 &rarr; x = 40</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bagian 4: Kuis Mini -->
+        <section class="comic-box quiz-box">
+            <h2 class="section-title">4. Tantangan Untukmu!</h2>
+            <p>Minggu depan, Ibu Kantin berjualan <strong>Es Boba</strong> dengan fungsi keuntungan: <strong>U(x) = -50x&sup2; + 5.000x - 20.000</strong>. Berapa gelas Es Boba yang harus dibawa agar untungnya paling maksimal?</p>
+            <div class="quiz-controls">
+                <input type="number" id="quizInput" placeholder="Masukkan jumlah gelas..." class="quiz-input">
+                <button onclick="checkQuiz()" class="quiz-btn comic-font">Cek Jawaban</button>
+            </div>
+            <div id="quizFeedback" class="quiz-feedback"></div>
+        </section>
+
+    </main>
+
+    <script>
+        const formatRupiah = (angka) => {
+            const prefix = angka < 0 ? '-Rp ' : 'Rp ';
+            return prefix + Math.abs(angka).toLocaleString('id-ID');
+        };
+
+        const calcRevenue = (x) => 10000 * x;
+        const calcCost = (x) => 100 * x * x + 2000 * x + 40000;
+        const calcProfit = (x) => -100 * x * x + 8000 * x - 40000;
+        const calcDerivative = (x) => -200 * x + 8000;
+
+        const canvas = document.getElementById('profitCanvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawChart(currentX) {
+            const W = canvas.width;
+            const H = canvas.height;
+            ctx.clearRect(0, 0, W, H);
+
+            const padLeft = 72;
+            const padRight = 24;
+            const padTop = 28;
+            const padBottom = 46;
+            const plotW = W - padLeft - padRight;
+            const plotH = H - padTop - padBottom;
+
+            const minX = 0, maxX = 85;
+            const minY = -100000, maxY = 150000;
+
+            const toPxX = (x) => padLeft + ((x - minX) / (maxX - minX)) * plotW;
+            const toPxY = (y) => padTop + plotH - ((y - minY) / (maxY - minY)) * plotH;
+
+            // Grid horizontal & label Y
+            ctx.font = "12px sans-serif";
+            ctx.textAlign = "right";
+            ctx.textBaseline = "middle";
+            for (let y = -100000; y <= 150000; y += 50000) {
+                const py = toPxY(y);
+                ctx.strokeStyle = (y === 0) ? "#64748B" : "#E2E8F0";
+                ctx.lineWidth = (y === 0) ? 1.8 : 1;
+                ctx.beginPath();
+                ctx.moveTo(padLeft, py);
+                ctx.lineTo(W - padRight, py);
+                ctx.stroke();
+
+                ctx.fillStyle = "#475569";
+                ctx.fillText((y / 1000) + "rb", padLeft - 8, py);
+            }
+
+            // Grid vertikal & label X
+            ctx.textAlign = "center";
+            ctx.textBaseline = "top";
+            for (let x = 0; x <= 80; x += 20) {
+                const px = toPxX(x);
+                ctx.strokeStyle = "#E2E8F0";
+                ctx.lineWidth = 1;
+                ctx.beginPath();
+                ctx.moveTo(px, padTop);
+                ctx.lineTo(px, H - padBottom);
+                ctx.stroke();
+
+                ctx.fillStyle = "#475569";
+                ctx.fillText(x + " porsi", px, H - padBottom + 8);
+            }
+
+            // Garis bantu titik optimal x=40
+            const optPxX = toPxX(40);
+            const optPxY = toPxY(120000);
+            ctx.save();
+            ctx.setLineDash([5, 5]);
+            ctx.strokeStyle = "#2A9D8F";
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(optPxX, optPxY);
+            ctx.lineTo(optPxX, toPxY(0));
+            ctx.stroke();
+            ctx.restore();
+
+            // Area di bawah kurva
+            ctx.beginPath();
+            ctx.moveTo(toPxX(0), toPxY(0));
+            for (let x = 0; x <= 85; x += 1) {
+                ctx.lineTo(toPxX(x), toPxY(calcProfit(x)));
+            }
+            ctx.lineTo(toPxX(85), toPxY(0));
+            ctx.closePath();
+            ctx.fillStyle = "rgba(29, 53, 87, 0.08)";
+            ctx.fill();
+
+            // Kurva parabola U(x)
+            ctx.beginPath();
+            for (let x = 0; x <= 85; x += 0.5) {
+                const px = toPxX(x);
+                const py = toPxY(calcProfit(x));
+                if (x === 0) ctx.moveTo(px, py);
+                else ctx.lineTo(px, py);
+            }
+            ctx.strokeStyle = "#1D3557";
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // Garis singgung (turunan) di titik currentX
+            const curY = calcProfit(currentX);
+            const slope = calcDerivative(currentX);
+            const span = 12;
+            const x1 = Math.max(0, currentX - span);
+            const x2 = Math.min(85, currentX + span);
+            const y1 = curY + slope * (x1 - currentX);
+            const y2 = curY + slope * (x2 - currentX);
+
+            ctx.beginPath();
+            ctx.moveTo(toPxX(x1), toPxY(y1));
+            ctx.lineTo(toPxX(x2), toPxY(y2));
+            ctx.strokeStyle = "#F59E0B";
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // Titik posisi saat ini
+            const curPxX = toPxX(currentX);
+            const curPxY = toPxY(curY);
+            ctx.beginPath();
+            ctx.arc(curPxX, curPxY, 7, 0, Math.PI * 2);
+            ctx.fillStyle = "#E63946";
+            ctx.fill();
+            ctx.lineWidth = 2;
+            ctx.strokeStyle = "#FFFFFF";
+            ctx.stroke();
+
+            // Label legenda kecil di atas grafik
+            ctx.font = "bold 12px sans-serif";
+            ctx.textAlign = "left";
+            ctx.fillStyle = "#1D3557";
+            ctx.fillText("— Kurva Untung U(x)", padLeft + 8, 12);
+            ctx.fillStyle = "#D97706";
+            ctx.fillText("— Garis Singgung U'(x)", padLeft + 165, 12);
+        }
+
+        const slider = document.getElementById('stockSlider');
+        const stockValue = document.getElementById('stockValue');
+        const revenueText = document.getElementById('revenueText');
+        const costText = document.getElementById('costText');
+        const profitText = document.getElementById('profitText');
+        const profitBox = document.getElementById('profitBox');
+        const derivativeValue = document.getElementById('derivativeValue');
+        const statusComment = document.getElementById('statusComment');
+
+        function updateSimulation(x) {
+            const rev = calcRevenue(x);
+            const cost = calcCost(x);
+            const profit = calcProfit(x);
+            const deriv = calcDerivative(x);
+
+            stockValue.textContent = x + " porsi";
+            revenueText.textContent = formatRupiah(rev);
+            costText.textContent = formatRupiah(cost);
+            profitText.textContent = formatRupiah(profit);
+
+            if (profit < 0) {
+                profitBox.style.backgroundColor = "#FECACA";
+                profitText.style.color = "#7F1D1D";
+            } else if (x === 40) {
+                profitBox.style.backgroundColor = "#FFD166";
+                profitText.style.color = "#2D2424";
+            } else {
+                profitBox.style.backgroundColor = "#D8F3DC";
+                profitText.style.color = "#14532D";
+            }
+
+            const sign = deriv > 0 ? '+' : '';
+            derivativeValue.textContent = "U'(" + x + ") = " + sign + deriv.toLocaleString('id-ID');
+
+            if (x < 40) {
+                statusComment.textContent = "Gradien Positif (+): Garis singgung menanjak, keuntungan masih bisa naik jika stok ditambah!";
+            } else if (x === 40) {
+                statusComment.textContent = "TITIK OPTIMAL! U'(40) = 0 (garis datar). Keuntungan maksimal Rp 120.000 tercapai!";
+            } else {
+                statusComment.textContent = "Gradien Negatif (-): Garis singgung menurun, stok terlalu banyak justru menggerus untung!";
+            }
+
+            drawChart(x);
+        }
+
+        slider.addEventListener('input', (e) => {
+            updateSimulation(parseInt(e.target.value, 10));
+        });
+
+        function checkQuiz() {
+            const ans = parseInt(document.getElementById('quizInput').value, 10);
+            const feedback = document.getElementById('quizFeedback');
+            feedback.style.display = 'block';
+
+            if (ans === 50) {
+                feedback.textContent = "Tepat sekali! Turunan U'(x) = -100x + 5.000 = 0, sehingga x = 50 gelas!";
+                feedback.style.backgroundColor = "#BBF7D0";
+                feedback.style.color = "#14532D";
+                feedback.style.border = "2px solid #15803D";
+            } else {
+                feedback.textContent = "Belum tepat. Coba turunkan U(x) = -50x² + 5.000x - 20.000 lalu samakan dengan 0!";
+                feedback.style.backgroundColor = "#FECACA";
+                feedback.style.color = "#7F1D1D";
+                feedback.style.border = "2px solid #DC2626";
+            }
+        }
+
+        updateSimulation(20);
+    </script>
+</body>
+</html>
